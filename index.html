@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Açaí no Ponto - Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-content">
+            <div class="logo"><span class="logo-text">AÇAÍ NO PONTO</span></div>
+            <nav class="header-actions">
+                <button id="btnContato" class="btn outline">Contato</button>
+                <button id="btnLogin" class="btn solid">Entrar / Cadastrar</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Açaí de verdade, NO PONTO certo</h1>
+            <p>Monte seu pedido e receba rapidinho. Cadastre-se para agilizar seus próximos pedidos!</p>
+        </section>
+
+        <section id="cardapio" class="cardapio">
+            <h2>Monte seu Açaí</h2>
+            <form id="formPedido" autocomplete="off">
+                <div class="grid">
+                    <div class="card">
+                        <h3>Tamanho <span class="req">obrigatório</span></h3>
+                        <div class="options" data-group="tamanho" data-required="true" data-type="single">
+                            <label><input type="radio" name="tamanho" value="300ml" data-price="17"> 300ml - R$17</label>
+                            <label><input type="radio" name="tamanho" value="500ml" data-price="22"> 500ml - R$22</label>
+                            <label><input type="radio" name="tamanho" value="700ml" data-price="27"> 700ml - R$27</label>
+                            <label><input type="radio" name="tamanho" value="1Litro" data-price="33"> 1Litro - R$33</label>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Tipo <span class="req">obrigatório</span></h3>
+                        <div class="options" data-group="tipo" data-required="true" data-type="single">
+                            <label><input type="radio" name="tipo" value="Cremoso"> Cremoso</label>
+                            <label><input type="radio" name="tipo" value="Premium"> Premium</label>
+                            <label><input type="radio" name="tipo" value="Zero" data-price="3"> Zero (+R$3)</label>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Coberturas <span class="limite">máx. 2</span></h3>
+                        <div class="options" data-group="coberturas" data-max="2" data-type="multi">
+                            <label><input type="checkbox" value="Chocolate"> Chocolate</label>
+                            <label><input type="checkbox" value="Menta"> Menta</label>
+                            <label><input type="checkbox" value="Mel"> Mel</label>
+                            <label><input type="checkbox" value="Morango"> Morango</label>
+                            <label><input type="checkbox" value="Leite Condensado"> Leite Condensado</label>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Frutas <span class="limite">máx. 2</span></h3>
+                        <div class="options" data-group="frutas" data-max="2" data-type="multi">
+                            <label><input type="checkbox" value="Morango"> Morango</label>
+                            <label><input type="checkbox" value="Uva"> Uva</label>
+                            <label><input type="checkbox" value="Manga"> Manga</label>
+                            <label><input type="checkbox" value="Kiwi"> Kiwi</label>
+                            <label><input type="checkbox" value="Banana"> Banana</label>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Complementos <span class="limite">máx. 4</span></h3>
+                        <div class="options" data-group="complementos" data-type="multi" data-max="4">
+                            <label><input type="checkbox" value="Chocoball"> Chocoball</label>
+                            <label><input type="checkbox" value="Leite em Pó"> Leite em Pó</label>
+                            <label><input type="checkbox" value="Granola"> Granola</label>
+                            <label><input type="checkbox" value="Ovomaltine"> Ovomaltine</label>
+                            <label><input type="checkbox" value="Gotas de Chocolate"> Gotas de Chocolate</label>
+                            <label><input type="checkbox" value="Amendoim"> Amendoim</label>
+                            <label><input type="checkbox" value="Paçoca"> Paçoca</label>
+                            <label><input type="checkbox" value="Confete"> Confete</label>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Adicionais</h3>
+                        <div class="options" data-group="adicionais" data-type="multi-paid">
+                            <label><input type="checkbox" value="Nutella" data-price="6"> Nutella - R$6</label>
+                            <label><input type="checkbox" value="KitKat" data-price="3"> KitKat - R$3</label>
+                            <label><input type="checkbox" value="Creme" data-price="6"> Creme - R$6</label>
+                            <label><input type="checkbox" value="Cupuaçu" data-price="7"> Cupuaçu - R$7</label>
+                            <label><input type="checkbox" value="Frozen" data-price="7"> Frozen - R$7</label>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Pagamento <span class="req">obrigatório</span></h3>
+                        <div class="options" data-group="pagamento" data-required="true" data-type="single">
+                            <label><input type="radio" name="pagamento" value="PIX"> PIX (Chave: 61223728000177)</label>
+                            <label><input type="radio" name="pagamento" value="Cartão de Débito"> Cartão de Débito</label>
+                            <label><input type="radio" name="pagamento" value="Cartão de Crédito"> Cartão de Crédito</label>
+                            <label><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+                        </div>
+                        <div id="trocoWrapper" class="troco-wrapper hidden">
+                            <label>Troco (opcional)
+                                <input type="text" id="trocoValor" placeholder="Ex.: 50,00">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Retirada/Entrega <span class="req">obrigatório</span></h3>
+                        <div class="options" data-group="retirada" data-required="true" data-type="single">
+                            <label><input type="radio" name="retirada" value="Retirar na Loja"> Retirar na Loja</label>
+                            <label><input type="radio" name="retirada" value="Entrega"> Entrega</label>
+                        </div>
+                        <p id="retiradaAviso" class="taxa-info hidden">Estimativa: 20 a 30 min. Atendente informará se ficar pronto antes.</p>
+                        <p id="entregaAviso" class="taxa-info hidden">Taxa de entrega a combinar com o atendente via WhatsApp.</p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="btnAddCarrinho" class="btn outline xl">Adicionar ao Carrinho</button>
+                    <button type="button" id="btnFinalizar" class="btn solid xl">Finalizar Pedido</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <button id="btnToggleCart" class="cart-fab" aria-label="Abrir carrinho">
+        🛒 <span id="cartFabCount" class="fab-badge"></span>
+    </button>
+
+    <aside id="carrinho" class="carrinho collapsed" aria-hidden="true">
+        <div class="carrinho-header">
+            <strong>Seu Carrinho <span id="cartCount" class="badge"></span></strong>
+            <div style="display:flex;gap:10px;align-items:center">
+                <button id="btnClearCart" class="link">Limpar</button>
+                <button id="btnCloseCart" class="link" aria-label="Fechar carrinho">✕</button>
+            </div>
+        </div>
+        <div id="carrinhoItens" class="carrinho-itens"></div>
+        <div class="carrinho-total">
+            <span>Total</span>
+            <strong id="totalValor">R$0,00</strong>
+        </div>
+        <div class="carrinho-actions" style="padding:10px 12px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:flex-end">
+            <button id="btnFinalizarCart" class="btn solid">Finalizar Pedido</button>
+        </div>
+    </aside>
+
+    <footer class="app-footer">
+        <div class="container footer-content">
+            
+            <div class="contato">
+                <p><strong>WhatsApp:</strong> (27) 99581-7852</p>
+                <p><strong>PIX:</strong> 61223728000177</p>
+                <p><strong>Horário:</strong> Domingo a domingo, 16h às 23h</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Cadastro/Login -->
+    <div id="modalCadastro" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button class="modal-close" data-close>&times;</button>
+            <div class="tabs">
+                <button class="tab active" data-tab="cadastro">Cadastrar</button>
+                <button class="tab" data-tab="login">Já sou cliente</button>
+            </div>
+            <div class="tab-panels">
+                <div class="panel active" id="tab-cadastro">
+                    <form id="formCadastro">
+                        <div class="row">
+                            <label>Nome completo*
+                                <input type="text" name="nome" required>
+                            </label>
+                            <label>Telefone/WhatsApp*
+                                <input type="tel" name="telefone" required placeholder="(27) 99999-9999">
+                            </label>
+                        </div>
+                        <fieldset>
+                            <legend>Endereço*</legend>
+                            <div class="row">
+                                <label>Rua*
+                                    <input type="text" name="rua" required>
+                                </label>
+                                <label>Número*
+                                    <input type="text" name="numero" required>
+                                </label>
+                            </div>
+                            <div class="row">
+                                <label>Bairro*
+                                    <input type="text" name="bairro" required>
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="row">
+                            <label>Senha*
+                                <input type="password" name="senha" required>
+                            </label>
+                        </div>
+                        <div class="actions">
+                            <button type="submit" class="btn solid">Salvar cadastro</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="panel" id="tab-login">
+                    <form id="formLogin">
+                        <label>Telefone/WhatsApp
+                            <input type="tel" name="telefoneLogin" required placeholder="(27) 99999-9999">
+                        </label>
+                        <label>Senha
+                            <input type="password" name="senhaLogin" required>
+                        </label>
+                        <div class="actions">
+                            <button type="submit" class="btn solid">Entrar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Confirmação -->
+    <div id="modalConfirmacao" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-content confirm">
+            <button class="modal-close" data-close>&times;</button>
+            <h3>Confirme seu pedido</h3>
+            <div id="resumoPedido" class="resumo"></div>
+            <div class="actions">
+                <button id="btnConfirmarWhats" class="btn solid">Enviar via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
